@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank Battle Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tank"></i> TANK BATTLE <span class="highlight">ARENA</span></h1>
+            <p class="subtitle">A classic arcade-style tank combat game</p>
+        </header>
+
+        <div class="game-area">
+            <div class="stats-panel">
+                <div class="stat">
+                    <span class="stat-label"><i class="fas fa-heart"></i> Player Health:</span>
+                    <span class="stat-value" id="playerHealth">100</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label"><i class="fas fa-crosshairs"></i> Enemies Left:</span>
+                    <span class="stat-value" id="enemiesLeft">5</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label"><i class="fas fa-bullseye"></i> Score:</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label"><i class="fas fa-bolt"></i> Ammo:</span>
+                    <span class="stat-value" id="ammo">30</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label"><i class="fas fa-shield-alt"></i> Level:</span>
+                    <span class="stat-value" id="level">1</span>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="800" height="600"></canvas>
+                <div class="controls-overlay">
+                    <div class="control-group">
+                        <h3><i class="fas fa-gamepad"></i> Controls</h3>
+                        <div class="control-item">
+                            <span class="key">W/A/S/D</span>
+                            <span class="desc">Move Tank</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">SPACE</span>
+                            <span class="desc">Fire Cannon</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">P</span>
+                            <span class="desc">Pause Game</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">R</span>
+                            <span class="desc">Restart Game</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <button id="startBtn" class="btn btn-start">
+                    <i class="fas fa-play"></i> Start Game
+                </button>
+                <button id="pauseBtn" class="btn btn-pause">
+                    <i class="fas fa-pause"></i> Pause
+                </button>
+                <button id="restartBtn" class="btn btn-restart">
+                    <i class="fas fa-redo"></i> Restart
+                </button>
+                <button id="soundBtn" class="btn btn-sound">
+                    <i class="fas fa-volume-up"></i> Sound On
+                </button>
+                <div class="difficulty">
+                    <span>Difficulty:</span>
+                    <select id="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2><i class="fas fa-info-circle"></i> How to Play</h2>
+            <div class="instructions-grid">
+                <div class="instruction">
+                    <div class="icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Destroy Enemies</h3>
+                    <p>Eliminate all enemy tanks to advance to the next level.</p>
+                </div>
+                <div class="instruction">
+                    <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Avoid Attacks</h3>
+                    <p>Dodge enemy bullets and use obstacles for cover.</p>
+                </div>
+                <div class="instruction">
+                    <div class="icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Collect Power-ups</h3>
+                    <p>Grab ammo, health, and shield bonuses when they appear.</p>
+                </div>
+                <div class="instruction">
+                    <div class="icon"><i class="fas fa-trophy"></i></div>
+                    <h3>Score Points</h3>
+                    <p>Earn points for each enemy destroyed. Higher difficulty = more points.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Tank Battle Game &copy; 2026 | Created with <i class="fas fa-heart"></i> and JavaScript</p>
+            <div class="footer-links">
+                <a href="https://github.com" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" id="fullscreenBtn"><i class="fas fa-expand"></i> Fullscreen</a>
+                <a href="#" id="helpBtn"><i class="fas fa-question-circle"></i> Help</a>
+            </div>
+        </footer>
+    </div>
+
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-skull-crossbones"></i> GAME OVER</h2>
+            <p id="finalScore">Your score: 0</p>
+            <p id="finalLevel">You reached level: 1</p>
+            <button id="playAgainBtn" class="btn btn-start">
+                <i class="fas fa-redo"></i> Play Again
+            </button>
+        </div>
+    </div>
+
+    <div id="levelCompleteModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-trophy"></i> LEVEL COMPLETE!</h2>
+            <p>Congratulations! You've cleared level <span id="completedLevel">1</span>.</p>
+            <p>Get ready for the next challenge!</p>
+            <button id="nextLevelBtn" class="btn btn-start">
+                <i class="fas fa-arrow-right"></i> Next Level
+            </button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
